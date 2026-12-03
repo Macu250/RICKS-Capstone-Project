@@ -89,13 +89,70 @@
   color: white;
 }
 
-/* ---------- Small screens ---------- */
+/* ---------- Tablet screens ---------- */
+@media (max-width: 900px) {
+  .app {
+    padding: 20px 16px 40px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* ---------- Phone screens ---------- */
 @media (max-width: 600px) {
+  .app {
+    padding: 12px 12px 30px;
+  }
+
+  .app-header {
+    padding: 16px 0 8px;
+  }
+
   .app-title {
-    font-size: 2.2rem;
+    font-size: 2rem;
+  }
+
+  .app-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .page-content {
+    margin-top: 16px;
+  }
+
+  .page-header {
+    margin-bottom: 16px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    padding: 12px;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    margin: 8px 0;
+  }
+
+  .card p {
+    font-size: 0.8rem;
+    line-height: 1.4;
   }
 
   h2 {
-    font-size: 1.7rem;
+    font-size: 1.5rem;
+  }
+
+  .button {
+    min-height: 44px;
   }
 }
