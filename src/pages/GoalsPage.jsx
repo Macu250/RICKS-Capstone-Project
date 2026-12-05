@@ -1,9 +1,37 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './Goals.css'
 
 const STORAGE_KEY = 'chronic-pain-goals-v2'
 
-const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+// Create a date key using the device's local date
+function getDateKey(date) {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+
+  return `${year}-${month}-${day}`
+}
+
+// Generate the previous six days and the current day
+function getRollingDays() {
+  const today = new Date()
+  const days = []
+
+  for (let i = 6; i >= 0; i--) {
+    const date = new Date(today)
+    date.setDate(today.getDate() - i)
+
+    days.push({
+      key: getDateKey(date),
+      label: date.toLocaleDateString('en-US', {
+        weekday: 'short'
+      }),
+      isToday: i === 0
+    })
+  }
+
+  return days
+}
 
 function GoalsPage() {
   const [goals, setGoals] = useState(() => {
@@ -15,11 +43,42 @@ function GoalsPage() {
   })
 
   const [newGoal, setNewGoal] = useState('')
+  const [days, setDays] = useState(getRollingDays)
+
+  // Update the rolling calendar when the date changes
+  useEffect(() => {
+    function updateDays() {
+      setDays((previousDays) => {
+        const updatedDays = getRollingDays()
+
+        if (previousDays[6].key === updatedDays[6].key) {
+          return previousDays
+        }
+
+        return updatedDays
+      })
+    }
+
+    const interval = setInterval(updateDays, 1000)
+
+    // Update when the user returns to the app
+    window.addEventListener('focus', updateDays)
+    document.addEventListener('visibilitychange', updateDays)
+
+    return () => {
+      clearInterval(interval)
+      window.removeEventListener('focus', updateDays)
+      document.removeEventListener('visibilitychange', updateDays)
+    }
+  }, [])
 
   // Save goals and their marked cells locally
   function saveGoals(updatedGoals) {
     setGoals(updatedGoals)
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedGoals))
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(updatedGoals)
+    )
   }
 
   // Add a new goal
@@ -131,8 +190,12 @@ function GoalsPage() {
                   <th scope="col">Goal</th>
 
                   {days.map((day) => (
-                    <th scope="col" key={day}>
-                      {day}
+                    <th
+                      scope="col"
+                      key={day.key}
+                      className={day.isToday ? 'goals-today' : ''}
+                    >
+                      {day.label}
                     </th>
                   ))}
                 </tr>
@@ -158,15 +221,15 @@ function GoalsPage() {
                     </th>
 
                     {days.map((day) => {
-                      const status = goal.days[day] || 'empty'
+                      const status = goal.days[day.key] || 'empty'
 
                       return (
-                        <td key={day}>
+                        <td key={day.key}>
                           <button
                             type="button"
                             className={`goals-cell goals-cell--${status}`}
-                            onClick={() => cycleCell(goal.id, day)}
-                            aria-label={`${goal.name}, ${day}: ${status}`}
+                            onClick={() => cycleCell(goal.id, day.key)}
+                            aria-label={`${goal.name}, ${day.label}, ${day.key}: ${status}`}
                           >
                             {status === 'done'
                               ? '✓'

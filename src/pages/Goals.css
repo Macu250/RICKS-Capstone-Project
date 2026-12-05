@@ -165,6 +165,12 @@
   margin-top: 3px;
 }
 
+/* Highlight the current day in the rolling calendar */
+.goals-table thead th.goals-today {
+  color: #8ecbb2;
+  font-weight: 700;
+}
+
 /* Goal names and delete button */
 .goals-name {
   display: flex;
