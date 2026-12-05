@@ -1,5 +1,5 @@
-// Reads a YAML file from the public folder and turns it into a JS object.
-// Used by any page that gets its list of resources from a YAML file.
+// Reads a YAML file from the public folder and turns it into a JS object
+// Can be used by any page that gets resources from a YAML file.
 // Example: const data = await loadYaml('help.yaml')
 
 import yaml from 'js-yaml'

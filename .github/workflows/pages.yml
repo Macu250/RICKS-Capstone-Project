@@ -1,0 +1,41 @@
+# Builds the app, and then it puts it on GitHub Pages every time we push it to main
+
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+
+# Allows this workflow to be published to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # Download our code
+      - uses: actions/checkout@v4
+
+      # Install Node so we can run npm
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Install packages and build the app into the dist folder
+      - run: npm ci
+      - run: npm run build
+
+      # Upload the dist folder to GitHub Pages
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

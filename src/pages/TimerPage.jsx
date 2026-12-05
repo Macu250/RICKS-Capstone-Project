@@ -98,7 +98,7 @@ function TimerPage() {
       {/* Background music */}
     <audio
       ref={backgroundMusic}
-      src="/04-Meydan-Surreal-Forest(chosic.com).mp3"
+      src={`${import.meta.env.BASE_URL}04-Meydan-Surreal-Forest(chosic.com).mp3`}
       loop
     />
 
