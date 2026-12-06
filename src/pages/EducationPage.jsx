@@ -1,34 +1,71 @@
-// For now each card only shows the lesson number and title.
-
+import {useEffect, useState} from "react";
+import yaml from "js-yaml";
 import './EducationPage.css'
 
-const lessons = [
-  { id: 1, title: 'What is chronic pain?' },
-  { id: 2, title: 'How pain and stress relate' },
-  { id: 3, title: 'Managing your activities' },
-  { id: 4, title: 'How can movement help with pain' },
-  { id: 5, title: 'Sleep and pain' },
-  { id: 6, title: 'Talking with your doctor' },
-]
-
 function EducationPage() {
+  const [page, setPage] = useState({});
+  const [resources, setResources] = useState([]);
+
+  useEffect(() => {
+    async function loadEducation(){
+      try{
+
+        //read yaml
+        const response = await fetch(`${import.meta.env.BASE_URL}education.yaml`);
+
+        if(!response.ok){
+          throw new Error("Failed to load education yaml");
+        }
+
+        //convert yaml to javascript
+        const text = await response.text();
+        const data = yaml.load(text);
+
+        // store data
+        setPage(data.page);
+        setResources(data.resources || []);
+
+      } catch(error){
+        console.error("Error loading education resources:", error);
+      }
+    }
+
+    loadEducation();
+
+  }, []);
+
   return (
-    <div>
+    <div className="education-page">
+
       <div className="page-header">
-        <h2>Learn About Pain</h2>
-        <p>Understanding your pain can make more manageable.</p>
+        <h2>{page.title || "Education"}</h2>
+        <p>{page.description}</p>
       </div>
 
-      <div className="card-grid">
-        {lessons.map((lesson) => (
-          <div key={lesson.id} className="card lesson-card">
-            <span className="lesson-number">Lesson {lesson.id}</span>
-            <h3>{lesson.title}</h3>
+      <div className="video-grid">
+
+        {resources.map((resource, index) => (
+          <div key={index} className="video-card">
+
+            <h3>{resource.title}</h3>
+
+            <p>{resource.description}</p>
+
+            {resource.url && (
+              <iframe
+                src={resource.url}
+                title={resource.title}
+                allowFullScreen
+              />
+            )}
+
           </div>
         ))}
+
       </div>
+
     </div>
-  )
+  );
 }
 
-export default EducationPage
+export default EducationPage;

@@ -1,7 +1,12 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\public",
+    "\\src",
+    "\\src\\components",
+    "\\src\\data",
+    "\\src\\pages"
   ],
-  "SelectedNode": "\\mainmenu.html",
+  "SelectedNode": "\\public\\04-Meydan-Surreal-Forest(chosic.com).mp3",
   "PreviewInSolutionExplorer": false
 }

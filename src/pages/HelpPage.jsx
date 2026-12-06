@@ -24,7 +24,7 @@ function HelpPage() {
   return (
     <div>
       <div className="page-header">
-        <h2>{heading.title || 'Help & Support'}</h2>
+        <h2>{heading.title || 'Help!'}</h2>
         {heading.description && <p>{heading.description}</p>}
       </div>
 
