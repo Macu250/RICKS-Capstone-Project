@@ -141,8 +141,8 @@ function GoalsPage() {
 
   return (
     <main className="goals-page">
-      <div className="goals-heading">
-        <h1>My Goals</h1>
+      <div className="page-header">
+        <h2>My Goals</h2>
         <p>Track your progress one day at a time.</p>
       </div>
 
