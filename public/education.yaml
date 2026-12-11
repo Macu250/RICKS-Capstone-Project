@@ -4,32 +4,32 @@ page:
 
 resources:
 # Repeat format as needed for as many resources you have.
-  - title: "Vid 1"
+  - title: "Video 1"
     description: ""
     type: "youtube"
-    url: "https://www.youtube.com/embed/CZ0gIiwjk_0"
+    url: "https://www.youtube.com/embed/J6--CMhcCfQ"
 
-  - title: "Vid 2"
+  - title: "Video 2"
     description: ""
     type: "youtube"
-    url: "https://www.youtube.com/embed/CZ0gIiwjk_0"
+    url: "https://www.youtube.com/embed/grmetIv8s9o"
 
-  - title: "Vid 3"
+  - title: "Video 3"
     description: ""
     type: "youtube"
-    url: "https://www.youtube.com/embed/CZ0gIiwjk_0"
+    url: "https://www.youtube.com/embed/xbSr32OWcX4"
 
-  - title: "Vid 4"
+  - title: "Video 4"
     description: ""
     type: "youtube"
-    url: "https://www.youtube.com/embed/CZ0gIiwjk_0"
+    url: "https://www.youtube.com/embed/C_3phB93rvI"
 
-  - title: "Vid 5"
+  - title: "Video 5"
     description: ""
     type: "youtube"
-    url: "https://www.youtube.com/embed/CZ0gIiwjk_0"
+    url: "https://www.youtube.com/embed/ikUzvSph7Z4"
 
-  - title: "Vid 6"
+  - title: "Video 6"
     description: ""
     type: "youtube"
-    url: "https://www.youtube.com/embed/CZ0gIiwjk_0"
+    url: "https://www.youtube.com/embed/rxl6c8UwmKs"
