@@ -5,19 +5,19 @@ page:
 
 sections:
   - title: "Information We Collect"
-    description: "The app may collect basic information such as your name, email address, personal goals, and activity preferences. This information helps provide a more personalized experience."
+    description: "The app collects no information other then the goals page that is stored locally."
 
   - title: "How We Use Your Information"
-    description: "Information entered into the app is used to help users track their goals, access resources, and manage their daily activities. We do not use this information for advertising purposes."
+    description: "Information entered into the app is used to help users track their goals and manage their daily activities."
 
   - title: "Data Storage and Security"
-    description: "User information is stored in a secure database with access limited to authorized users. We use security measures to help protect personal information from unauthorized access."
+    description: "User information is stored locally. No one, outside of your own device, can access it."
 
   - title: "Sharing Your Information"
-    description: "We do not sell or share personal information with outside companies. Information is only used to support the features provided within the app."
+    description: "We do not sell or share personal information with outside companies. Information is not accesible by any server."
 
   - title: "Your Privacy Choices"
-    description: "Users can request changes to their personal information or ask for their information to be removed by contacting our support team."
+    description: "Users can change any of their personal information and delete it at any time."
 
   - title: "Privacy Questions"
-    description: "If you have questions about how your information is handled, please contact our team at privacy@ricks.example.com."
+    description: "If you have questions about how your information is handled, please contact our team at amschalley@gmail.com."
