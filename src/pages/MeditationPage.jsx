@@ -1,13 +1,22 @@
-// Shows the meditation videos from meditation.yaml
+/**
+ * @file Meditation page
+ */
 
 import { useEffect, useState } from 'react'
 import loadYaml from '../data/loadYaml'
 
+/**
+ * Shows the videos from meditation.yaml
+ * @returns {JSX.Element} The Meditation page
+ */
 function MeditationPage() {
   const [heading, setHeading] = useState({})
   const [videos, setVideos] = useState([])
 
   useEffect(() => {
+    /**
+     * Loads meditation.yaml
+     */
     async function loadMeditation() {
       try {
         const data = await loadYaml('meditation.yaml')

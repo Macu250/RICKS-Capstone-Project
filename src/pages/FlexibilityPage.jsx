@@ -1,10 +1,16 @@
-// Shows a list of stretching playlists from flexibility.yaml
-// Clicking a playlist plays it. The Back button returns to the list
+/**
+ * @file Flexibility page
+ */
 
 import { useEffect, useState } from 'react'
 import loadYaml from '../data/loadYaml'
 import './FlexibilityPage.css'
 
+/**
+ * Shows the playlists from flexibility.yaml
+ * Click one to play it
+ * @returns {JSX.Element} The Flexibility page
+ */
 function FlexibilityPage() {
   const [heading, setHeading] = useState({})
   const [playlists, setPlaylists] = useState([])
@@ -13,6 +19,9 @@ function FlexibilityPage() {
   const [selectedPlaylist, setSelectedPlaylist] = useState(null)
 
   useEffect(() => {
+    /**
+     * Loads flexibility.yaml
+     */
     async function loadFlexibility() {
       try {
         const data = await loadYaml('flexibility.yaml')

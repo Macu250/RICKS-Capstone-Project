@@ -1,7 +1,7 @@
-
- // Main component.
- // Remembers which tab is open
- // Shows the page that is selected under the navigation bar.
+/**
+ * @file Main component
+ * Shows the open tab under the navigation bar
+ */
 
 import { useState } from 'react'
 import './App.css'
@@ -21,11 +21,19 @@ import AboutPage from './pages/AboutPage'
 import PrivacyPage from './pages/PrivacyPage'
 import FeedbackPage from './pages/FeedbackPage'
 
+/**
+ * Main app component
+ * Shows the menu, header, navigation bar, and current page
+ * @returns {JSX.Element} The app
+ */
 function App() {
   // Which tab is currently open. Starts on the home page.
   const [activeTab, setActiveTab] = useState('home')
 
-  // Pick which page to show based on the active tab
+  /**
+   * Picks the page for the active tab
+   * @returns {JSX.Element} The page
+   */
   function renderPage() {
     if (activeTab === 'help') {
       return <HelpPage />

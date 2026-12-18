@@ -1,9 +1,18 @@
+/**
+ * @file Goals page
+ * Goals are saved in localStorage
+ */
+
 import { useState, useEffect } from 'react'
 import './Goals.css'
 
 const STORAGE_KEY = 'chronic-pain-goals-v2'
 
-// Create a date key using the device's local date
+/**
+ * Makes a date key
+ * @param {Date} date - The date
+ * @returns {string} Date as YYYY-MM-DD
+ */
 function getDateKey(date) {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -12,7 +21,10 @@ function getDateKey(date) {
   return `${year}-${month}-${day}`
 }
 
-// Generate the previous six days and the current day
+/**
+ * Gets the last seven days
+ * @returns {Array<{key: string, label: string, isToday: boolean}>} The days
+ */
 function getRollingDays() {
   const today = new Date()
   const days = []
@@ -33,6 +45,10 @@ function getRollingDays() {
   return days
 }
 
+/**
+ * Shows the goals table
+ * @returns {JSX.Element} The Goals page
+ */
 function GoalsPage() {
   const [goals, setGoals] = useState(() => {
     try {
@@ -47,6 +63,9 @@ function GoalsPage() {
 
   // Update the rolling calendar when the date changes
   useEffect(() => {
+    /**
+     * Update days if the date changed
+     */
     function updateDays() {
       setDays((previousDays) => {
         const updatedDays = getRollingDays()
@@ -72,7 +91,10 @@ function GoalsPage() {
     }
   }, [])
 
-  // Save goals and their marked cells locally
+  /**
+   * Save goals
+   * @param {Array<object>} updatedGoals - The goals
+   */
   function saveGoals(updatedGoals) {
     setGoals(updatedGoals)
     localStorage.setItem(
@@ -81,7 +103,10 @@ function GoalsPage() {
     )
   }
 
-  // Add a new goal
+  /**
+   * Add a goal
+   * @param {Event} event - Form submit event
+   */
   function addGoal(event) {
     event.preventDefault()
 
@@ -98,7 +123,11 @@ function GoalsPage() {
     setNewGoal('')
   }
 
-  // Cycle through gray, green checkmark, and red X
+  /**
+   * Change a cell to empty, check, or X
+   * @param {string} goalId - Goal id
+   * @param {string} day - Date key
+   */
   function cycleCell(goalId, day) {
     const updatedGoals = goals.map((goal) => {
       if (goal.id !== goalId) return goal
@@ -120,14 +149,19 @@ function GoalsPage() {
     saveGoals(updatedGoals)
   }
 
-  // Delete an individual goal
+  /**
+   * Delete a goal
+   * @param {string} goalId - Goal id
+   */
   function removeGoal(goalId) {
     if (window.confirm('Delete this goal?')) {
       saveGoals(goals.filter((goal) => goal.id !== goalId))
     }
   }
 
-  // Clear all checkmarks and X marks, but keep the goals
+  /**
+   * Clear all marks
+   */
   function clearAll() {
     if (window.confirm('Clear all marked cells? Your goals will remain.')) {
       const updatedGoals = goals.map((goal) => ({

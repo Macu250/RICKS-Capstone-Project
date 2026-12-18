@@ -1,11 +1,17 @@
-// A countdown timer with preset times.
+/**
+ * @file Timer page with music
+ */
 
 import { useState, useEffect, useRef } from 'react'
 import './TimerPage.css'
 
 const presetMinutes = [1, 3, 5, 10, 15, 20]
 
-// Turn a number of seconds into "mm:ss" text, like 03:05
+/**
+ * Turns seconds into mm:ss
+ * @param {number} totalSeconds - Seconds
+ * @returns {string} Time as mm:ss
+ */
 function formatTime(totalSeconds) {
   const minutes = Math.floor(totalSeconds / 60)
   const seconds = totalSeconds % 60
@@ -16,6 +22,10 @@ function formatTime(totalSeconds) {
   return minutesText + ':' + secondsText
 }
 
+/**
+ * Shows the timer
+ * @returns {JSX.Element} The Timer page
+ */
 function TimerPage() {
   const [totalSeconds, setTotalSeconds] = useState(5 * 60)
   const [secondsLeft, setSecondsLeft] = useState(5 * 60)
@@ -64,6 +74,10 @@ function TimerPage() {
     }
   }, [volume])
 
+  /**
+   * Set a preset time
+   * @param {number} minutes - Minutes
+   */
   function handlePresetClick(minutes) {
     const seconds = minutes * 60
     setTotalSeconds(seconds)
@@ -71,6 +85,10 @@ function TimerPage() {
     setIsRunning(false)
   }
 
+  /**
+   * Start or pause
+   * Restart if finished
+   */
   function handleStartPause() {
     // If the timer already finished, start it again from the beginning
     if (secondsLeft === 0) {
@@ -79,6 +97,9 @@ function TimerPage() {
     setIsRunning(!isRunning)
   }
 
+  /**
+   * Reset the timer
+   */
   function handleReset() {
     setIsRunning(false)
     setSecondsLeft(totalSeconds)

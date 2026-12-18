@@ -1,3 +1,8 @@
+/**
+ * @file Checks the YAML files and the build
+ * Run with npm test
+ */
+
 import { readFileSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 import yaml from 'js-yaml'

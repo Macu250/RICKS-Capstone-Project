@@ -1,7 +1,12 @@
-// The list of tabs shown in the navigation bar and on the home screen.
-// To add a new tab: add an entry here, and make a page in src/pages,
-// and then add it to the renderPage function in App.jsx.
+/**
+ * @file List of tabs in the app
+ * To add a tab, add it here, make a page, and add it to renderPage in App.jsx
+ */
 
+/**
+ * All tabs
+ * @type {Array<{id: string, label: string, icon: string, description: string}>}
+ */
 const tabs = [
   {
     id: 'home',

@@ -1,11 +1,22 @@
+/**
+ * @file Help page
+ */
+
 import { useEffect, useState } from 'react'
 import loadYaml from '../data/loadYaml'
 
+/**
+ * Shows the videos from help.yaml
+ * @returns {JSX.Element} The Help page
+ */
 function HelpPage() {
   const [heading, setHeading] = useState({})
   const [resources, setResources] = useState([])
 
   useEffect(() => {
+    /**
+     * Loads help.yaml
+     */
     async function loadHelp() {
       try {
         const data = await loadYaml('help.yaml')

@@ -1,9 +1,14 @@
-// Reads a YAML file from the public folder and turns it into a JS object
-// Can be used by any page that gets resources from a YAML file.
-// Example: const data = await loadYaml('help.yaml')
+/**
+ * @file Loads YAML files from the public folder
+ */
 
 import yaml from 'js-yaml'
 
+/**
+ * Loads a YAML file
+ * @param {string} fileName - YAML file name
+ * @returns {Promise<object>} The file data
+ */
 async function loadYaml(fileName) {
   // Read YAML from the public folder
   const response = await fetch(`${import.meta.env.BASE_URL}${fileName}`)

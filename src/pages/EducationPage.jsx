@@ -1,12 +1,23 @@
+/**
+ * @file Education page
+ */
+
 import {useEffect, useState} from "react";
 import yaml from "js-yaml";
 import './EducationPage.css'
 
+/**
+ * Shows the videos from education.yaml
+ * @returns {JSX.Element} The Education page
+ */
 function EducationPage() {
   const [page, setPage] = useState({});
   const [resources, setResources] = useState([]);
 
   useEffect(() => {
+    /**
+     * Loads education.yaml
+     */
     async function loadEducation(){
       try{
 

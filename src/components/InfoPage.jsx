@@ -1,12 +1,25 @@
+/**
+ * @file Page that shows text sections from a YAML file
+ * Used by About, Privacy, and Feedback
+ */
 
 import { useEffect, useState } from 'react'
 import yaml from 'js-yaml'
 
+/**
+ * Loads a YAML file and shows its sections
+ * @param {object} props
+ * @param {string} props.file - YAML file name
+ * @returns {JSX.Element} The page
+ */
 function InfoPage({ file }) {
   const [page, setPage] = useState({})
   const [sections, setSections] = useState([])
 
   useEffect(() => {
+    /**
+     * Loads the YAML file
+     */
     async function loadPage() {
       try {
         const response = await fetch(

@@ -32,6 +32,9 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+      # Make the JSDoc pages into dist/docs (has to run after the build)
+      - run: npm run docs
+
       # Upload the dist folder to GitHub Pages
       - uses: actions/upload-pages-artifact@v3
         with:

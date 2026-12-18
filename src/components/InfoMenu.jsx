@@ -1,10 +1,23 @@
+/**
+ * @file Menu button with links to About, Privacy, and Feedback
+ */
 
 import { useState } from 'react'
 import './InfoMenu.css'
 
+/**
+ * Menu button with a dropdown of links
+ * @param {object} props
+ * @param {function(string): void} props.onTabChange - Changes the tab
+ * @returns {JSX.Element} The menu
+ */
 function InfoMenu({ onTabChange }) {
   const [open, setOpen] = useState(false)
 
+  /**
+   * Opens a page and closes the dropdown
+   * @param {string} page - Page id
+   */
   function changePage(page) {
     onTabChange(page)
     setOpen(false)

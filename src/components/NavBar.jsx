@@ -1,9 +1,17 @@
-// The row of tab buttons at the top of the app
-// It gets the current tab and a function to change tabs from App.jsx
+/**
+ * @file Tab buttons at the top of the app
+ */
 
 import tabs from '../data/tabs'
 import './NavBar.css'
 
+/**
+ * Shows a button for each tab
+ * @param {object} props
+ * @param {string} props.activeTab - Open tab id
+ * @param {function(string): void} props.onTabChange - Changes the tab
+ * @returns {JSX.Element} The navigation bar
+ */
 function NavBar({ activeTab, onTabChange }) {
   return (
     <nav className="navbar">

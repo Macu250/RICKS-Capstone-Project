@@ -1,10 +1,14 @@
-// The welcome screen
-// Clicking a card opens that tab.
+/**
+ * @file Home page
+ */
 
 import tabs from '../data/tabs'
 import './HomePage.css'
 
-// Pick a greeting based on the time of day
+/**
+ * Picks a greeting for the time of day
+ * @returns {string} The greeting
+ */
 function getGreeting() {
   const hour = new Date().getHours()
 
@@ -17,6 +21,12 @@ function getGreeting() {
   return 'Good evening'
 }
 
+/**
+ * Shows a greeting and a card for each tab
+ * @param {object} props
+ * @param {function(string): void} props.onTabChange - Changes the tab
+ * @returns {JSX.Element} The Home page
+ */
 function HomePage({ onTabChange }) {
   // Don't need a card for "Home" on the home page itself
   const featureTabs = tabs.filter((tab) => tab.id !== 'home')

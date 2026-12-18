@@ -1,0 +1,11 @@
+{
+  "source": {
+    "include": ["src", "tests"]
+  },
+  "plugins": ["plugins/markdown"],
+  "markdown": { "hardwrap": true },
+  "opts": {
+    "destination": "dist/docs",
+    "recurse": true
+  }
+}

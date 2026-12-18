@@ -1,3 +1,8 @@
+/**
+ * @file Checks the tabs, pages, and timer music
+ * Run with npm test
+ */
+
 import { readFileSync, existsSync } from 'node:fs'
 import tabs from '../src/data/tabs.js'
 
